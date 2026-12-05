@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Видеотест · fdbck-well</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="./project.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">← Проекты Raspberry Pi</a>
+    <h1>Видеотест</h1>
+    <section>
+      <header>
+        <h2>fdbck-well</h2>
+        <output id="state" aria-live="polite">Проверка…</output>
+      </header>
+      <form id="controls">
+        <div class="fields">
+          <label>Источник
+            <select id="source" disabled>
+              <option value="camera">CSI-камера</option>
+              <option value="pattern">Тестовый шаблон</option>
+            </select>
+          </label>
+          <label>Видеовыход
+            <select id="output" disabled>
+              <option value="both">TFT и HDMI</option>
+              <option value="tft">Только TFT</option>
+              <option value="hdmi">Только HDMI</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="start" type="submit" disabled>Запустить видео</button>
+          <button id="stop" type="button" class="secondary" disabled>Остановить</button>
+        </div>
+      </form>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

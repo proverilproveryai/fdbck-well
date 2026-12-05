@@ -1,0 +1,18 @@
+[Unit]
+Description=Raspberry Pi project launcher
+After=network.target
+
+[Service]
+Type=simple
+User=rpi-projects
+Group=rpi-projects
+SupplementaryGroups=video render
+WorkingDirectory=/opt/fdbck-well
+ExecStart=/usr/bin/node /opt/fdbck-well/src/launcher.mjs
+Restart=on-failure
+RestartSec=2s
+KillMode=mixed
+TimeoutStopSec=10s
+
+[Install]
+WantedBy=multi-user.target

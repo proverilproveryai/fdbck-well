@@ -1,0 +1,10 @@
+{
+  "name": "fdbck-well",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/launcher.mjs",
+    "test": "node --test"
+  }
+}

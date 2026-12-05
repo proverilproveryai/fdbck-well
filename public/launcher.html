@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты Raspberry Pi</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/launcher.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Проекты Raspberry Pi</h1>
+    <section>
+      <header>
+        <h2>fdbck-well</h2>
+        <output id="state" aria-live="polite">Проверка…</output>
+      </header>
+      <p>Проверка CSI-камеры, внутреннего TFT и HDMI.</p>
+      <div class="actions">
+        <button id="start" disabled>Запустить</button>
+        <a id="open" class="button" href="/projects/fdbck-well/" hidden>Открыть контролы</a>
+        <button id="stop" class="secondary" disabled>Остановить</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
