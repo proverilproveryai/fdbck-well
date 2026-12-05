@@ -18,11 +18,14 @@ const server = createServer(createHandler(async (request, response, url) => {
   }
   if (request.method === 'POST' && path === '/api/video/start') {
     const config = await readJson(request);
-    if (!['camera', 'pattern'].includes(config?.source) ||
-        !['both', 'tft', 'hdmi'].includes(config?.output)) {
+    const { source, output, tftBackend = 'fbdev' } = config ?? {};
+    if (!['camera', 'pattern', 'bars', 'gradient'].includes(source) || !['both', 'tft', 'hdmi'].includes(output)) {
       return json(response, 400, { error: 'Выберите источник и видеовыход.' });
     }
-    if (shuttingDown || !video.start({ source: config.source, output: config.output })) {
+    if (!['fbdev', 'kms', 'square'].includes(tftBackend)) {
+      return json(response, 400, { error: 'Выберите режим вывода на TFT.' });
+    }
+    if (shuttingDown || !video.start({ source, output, tftBackend })) {
       return json(response, 409, { error: 'Видеопроцесс уже запущен или останавливается.' });
     }
     return json(response, 202, video.status());

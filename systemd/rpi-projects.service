@@ -1,6 +1,6 @@
 [Unit]
 Description=Raspberry Pi project launcher
-After=network.target
+After=network.target fdbck-network.service
 
 [Service]
 Type=simple

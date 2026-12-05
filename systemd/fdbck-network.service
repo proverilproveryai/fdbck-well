@@ -1,0 +1,16 @@
+[Unit]
+Description=fdbck-well Wi-Fi configuration and fallback hotspot
+Wants=NetworkManager.service
+After=NetworkManager.service
+
+[Service]
+Type=simple
+Group=rpi-projects
+RuntimeDirectory=fdbck-network
+RuntimeDirectoryMode=0750
+ExecStart=/usr/bin/python3 -B /opt/fdbck-well/network/service.py
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target

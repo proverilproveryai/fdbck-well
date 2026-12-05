@@ -29,8 +29,22 @@ button, .button {
   cursor: pointer;
   font-weight: 600;
 }
-.secondary, select { background: #2a332c; color: #eef0ea; }
+.secondary, select, input:not([type="checkbox"]) { background: #2a332c; color: #eef0ea; }
 select { display: block; width: 100%; margin-top: .25rem; padding: .35rem .65rem; }
 :disabled { opacity: .5; cursor: default; }
 .back { display: inline-block; margin-bottom: .75rem; }
 .error { margin-bottom: 0; color: #ffc0b7; overflow-wrap: anywhere; }
+.network { margin-top: 1rem; }
+.network a { color: #b7ee99; }
+.network label { display: block; margin-top: .75rem; }
+.network input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  min-height: 2.75rem;
+  border: 1px solid #5b6d5f;
+  border-radius: .4rem;
+  padding: .35rem .65rem;
+  font: inherit;
+}
+.checkbox input { vertical-align: middle; }

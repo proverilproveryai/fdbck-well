@@ -4,6 +4,9 @@ const start = document.querySelector('#start');
 const stop = document.querySelector('#stop');
 const source = document.querySelector('#source');
 const output = document.querySelector('#output');
+const tftField = document.querySelector('#tft-backend-field');
+const tftBackend = document.querySelector('#tft-backend');
+const controls = [start, stop, source, output, tftBackend];
 const videoUrl = './api/video';
 let busy = false;
 let initial = true;
@@ -16,10 +19,13 @@ function render(video) {
   if (initial || !ready) {
     source.value = video.source;
     output.value = video.output;
+    tftBackend.value = video.tftBackend;
     initial = false;
   }
   source.disabled = !ready;
   output.disabled = !ready;
+  tftBackend.disabled = !ready;
+  tftField.hidden = output.value === 'hdmi';
   start.disabled = !ready;
   stop.disabled = !['running', 'starting'].includes(video.state);
 }
@@ -34,7 +40,7 @@ async function refresh() {
     if (expectedRevision !== revision) return;
     showState('unavailable');
     showError(error.message);
-    for (const control of [start, stop, source, output]) control.disabled = true;
+    for (const control of controls) control.disabled = true;
     initial = true;
   }
 }
@@ -42,7 +48,7 @@ async function refresh() {
 async function change(action, config) {
   busy = true;
   revision++;
-  for (const control of [start, stop, source, output]) control.disabled = true;
+  for (const control of controls) control.disabled = true;
   try {
     render(await post(videoUrl + '/' + action, config));
   } catch (error) {
@@ -52,9 +58,12 @@ async function change(action, config) {
   }
 }
 
+output.addEventListener('change', () => { tftField.hidden = output.value === 'hdmi'; });
 document.querySelector('#controls').addEventListener('submit', event => {
   event.preventDefault();
-  if (!busy) void change('start', { source: source.value, output: output.value });
+  if (!busy) {
+    void change('start', { source: source.value, output: output.value, tftBackend: tftBackend.value });
+  }
 });
 stop.addEventListener('click', () => void change('stop'));
 void poll(refresh);

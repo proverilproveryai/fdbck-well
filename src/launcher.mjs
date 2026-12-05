@@ -2,6 +2,7 @@ import { fork } from 'node:child_process';
 import { createServer, request as upstreamRequest } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { asset, createHandler, json } from './http.mjs';
+import { networkRoute } from './network.mjs';
 import { terminate } from './process.mjs';
 
 const port = Number(process.env.FDBCK_LAUNCHER_PORT ?? 8765);
@@ -15,6 +16,7 @@ const project = {
 };
 const page = asset('launcher.html', 'text/html');
 const script = asset('launcher.js', 'text/javascript');
+const network = asset('network.js', 'text/javascript');
 const ui = asset('ui.js', 'text/javascript');
 const style = asset('style.css', 'text/css');
 
@@ -116,9 +118,13 @@ const server = createServer(createHandler((request, response, url) => {
   if (method === 'GET') {
     if (path === '/') return page(response);
     if (path === '/launcher.js') return script(response);
+    if (path === '/network.js') return network(response);
     if (path === '/ui.js') return ui(response);
     if (path === '/style.css') return style(response);
     if (path === '/api/projects') return json(response, 200, [projectStatus()]);
+  }
+  if (path === '/api/network' || path.startsWith('/api/network/')) {
+    return networkRoute(request, response, path);
   }
   if (method === 'POST' && path === '/api/projects/' + project.id + '/start') {
     if (shuttingDown || state === 'stopping') {

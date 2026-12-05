@@ -6,6 +6,7 @@
   <title>Проекты Raspberry Pi</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/launcher.js"></script>
+  <script type="module" src="/network.js"></script>
 </head>
 <body>
   <main>
@@ -22,6 +23,46 @@
         <button id="stop" class="secondary" disabled>Остановить</button>
       </div>
       <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="network">
+      <header>
+        <h2>Wi-Fi</h2>
+        <output id="network-state" aria-live="polite">Проверка…</output>
+      </header>
+      <form id="hotspot-form" hidden>
+        <p>Подключение Pi к Wi-Fi прервётся. Подключитесь к fdbck-well-setup и откройте
+          <a href="http://192.168.4.1:8765">192.168.4.1:8765</a>.</p>
+        <label>Пароль точки доступа
+          <input id="hotspot-password" type="password" maxlength="64" required autocomplete="off">
+        </label>
+        <div class="actions"><button type="submit">Включить точку настройки</button></div>
+      </form>
+      <div id="wifi-setup" hidden>
+        <div class="actions"><button id="wifi-scan" class="secondary" type="button">Обновить список сетей</button></div>
+        <label>Найденные сети
+          <select id="wifi-networks"><option value="">Ввести имя вручную</option></select>
+        </label>
+        <form id="wifi-form">
+          <div class="fields">
+            <label>Имя сети
+              <input id="wifi-ssid" required autocomplete="off" maxlength="32">
+            </label>
+            <label>Защита
+              <select id="wifi-security">
+                <option value="wpa2">WPA2-Personal</option>
+                <option value="open">Открытая сеть</option>
+              </select>
+            </label>
+          </div>
+          <label id="wifi-password-label">Пароль сети
+            <input id="wifi-password" type="password" maxlength="64" autocomplete="off">
+          </label>
+          <label class="checkbox"><input id="wifi-hidden" type="checkbox"> Скрытая сеть</label>
+          <div class="actions"><button type="submit">Подключить Pi к сети</button></div>
+        </form>
+      </div>
+      <p id="wifi-instructions" role="status" hidden></p>
+      <p id="network-error" class="error" role="alert" hidden></p>
     </section>
   </main>
 </body>

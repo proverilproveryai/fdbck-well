@@ -22,6 +22,8 @@
             <select id="source" disabled>
               <option value="camera">CSI-камера</option>
               <option value="pattern">Тестовый шаблон</option>
+              <option value="bars">Цветовые полосы</option>
+              <option value="gradient">Серый градиент</option>
             </select>
           </label>
           <label>Видеовыход
@@ -29,6 +31,13 @@
               <option value="both">TFT и HDMI</option>
               <option value="tft">Только TFT</option>
               <option value="hdmi">Только HDMI</option>
+            </select>
+          </label>
+          <label id="tft-backend-field">Вывод на TFT
+            <select id="tft-backend" disabled>
+              <option value="fbdev">Framebuffer</option>
+              <option value="kms">Прямой DRM</option>
+              <option value="square">Квадрат 320×320</option>
             </select>
           </label>
         </div>
